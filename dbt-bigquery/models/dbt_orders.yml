@@ -315,7 +315,10 @@ models:
               type: sum
               label: 'Profit'
               format: '[$$]#,##0'
-              description: 'Total profit from all orders. The fruits of your labor!'
+              description: 'Sum of the order-level profit field, which is the sum of item profits within each basket (item price times partner commission). Not a cost-of-goods based gross profit.'
+              ai_hint:
+                - This is the sum of item profit (item price x partner commission) across orders. It is not a verified full gross profit, because no cost-of-goods definition is available.
+                - Do not describe it as gross profit, and do not use it to trigger a gross-margin rule (for example "gross margin below 60%") without a confirmed cost-of-goods definition.
               spotlight:
                 visibility: show
                 categories:
@@ -339,7 +342,11 @@ models:
               sql: "ROUND(100.0 * SUM(${TABLE}.profit) / NULLIF(SUM(${TABLE}.basket_total), 0), 2)"
               label: 'Profit Margin (%)'
               format: '0.00"%"'
-              description: 'Profit as a percentage of total revenue.'
+              description: 'Sum of item profit (item price times partner commission) divided by sum of order revenue (basket total), as a percentage. Not a cost-of-goods based gross margin.'
+              ai_hint:
+                - This is item profit divided by revenue. It is not a verified gross margin, because no cost-of-goods definition is available.
+                - Do not call it gross margin, and do not use it to flag a gross-margin-below-60% urgency (or any similar gross-margin threshold) without a confirmed cost-of-goods definition. Say the gross margin cannot be determined from this data.
+                - When Baskets or Support requests are joined in, order-level profit and revenue are repeated per joined row, so check the grain before quoting the ratio.
               spotlight:
                 visibility: show
                 categories:

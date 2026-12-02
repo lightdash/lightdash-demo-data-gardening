@@ -303,6 +303,14 @@ models:
                 visibility: show
                 categories:
                   - verified
+            percentile_80_of_basket_total:
+              type: percentile
+              percentile: 80
+              label: 80th Percentile Order Value
+              format: "[$$]#,##0"
+              description: >-
+                Order value that 80% of orders fall at or below. Shows what a
+                large basket looks like.
       - name: profit
         description: 'Sum of item profits within the basket. Thus, the total profit of
           the order.'

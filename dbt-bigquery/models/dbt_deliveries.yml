@@ -11,7 +11,7 @@ models:
           metrics:
             count_of_deliveries:
               type: count_distinct
-      - name: user_id
+      - name: user_idb
         meta:
           dimension:
             type: string

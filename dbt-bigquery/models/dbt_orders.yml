@@ -4,6 +4,14 @@ models:
       their status'
     meta:
       label: Orders
+      # Combining user attributes example
+      # Table: sales, marketing and finance can use Orders
+      any_attributes:
+        department: [sales, marketing, finance]
+      # Rows: only the person's partners, or every row for partner "all"
+      sql_filter: >-
+        ('all' IN (${lightdash.attributes.partner})
+        OR ${TABLE}.partner_name IN (${lightdash.attributes.partner}))
       # pre_aggregates:
         # - name: orders_partner_daily
         #   dimensions:
@@ -244,6 +252,9 @@ models:
         description: 'Commission rate the specified parter charges, as a decimal fraction.'
         meta:
           dimension:
+            # Column: finance only (combining user attributes example)
+            required_attributes:
+              department: finance
             type: number
           metrics:
             sum_of_partner_commission:
@@ -308,6 +319,9 @@ models:
           the order.'
         meta:
           dimension:
+            # Column: finance only (combining user attributes example)
+            required_attributes:
+              department: finance
             format: '[$$]#,##0'
             type: number
           metrics:

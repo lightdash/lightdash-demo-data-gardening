@@ -4,6 +4,14 @@ models:
       received'
     meta:
       label: Support requests
+      # Combining user attributes example
+      # Table: support only
+      required_attributes:
+        department: support
+      # Rows: only the person's partners, or every row for partner "all"
+      sql_filter: >-
+        ('all' IN (${lightdash.attributes.partner})
+        OR ${TABLE}.partner_name IN (${lightdash.attributes.partner}))
       pre_aggregates:
         - name: support_requests_daily
           dimensions:
@@ -117,6 +125,9 @@ models:
         description: ""
         meta:
           dimension:
+            # Column: finance only (combining user attributes example)
+            required_attributes:
+              department: finance
             type: number
       - name: referrer
         description: ""
@@ -137,6 +148,9 @@ models:
         description: ""
         meta:
           dimension:
+            # Column: finance only (combining user attributes example)
+            required_attributes:
+              department: finance
             type: number
       - name: user_id
         description: ""

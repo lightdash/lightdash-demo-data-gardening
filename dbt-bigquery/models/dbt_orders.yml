@@ -4,6 +4,9 @@ models:
       their status'
     meta:
       label: Orders
+      default_time_dimension:
+        field: order_date
+        interval: MONTH
       # pre_aggregates:
         # - name: orders_partner_daily
         #   dimensions:
@@ -72,10 +75,7 @@ models:
                 re-aggregatable, so it can live in pre-aggregates and be
                 used in time-window roll-ups without query-time work.
               spotlight:
-                visibility: show
-                categories:
-                  - verified
-                  - sales
+                visibility: hide
           dimension:
             type: string
       - name: order_date
@@ -276,12 +276,26 @@ models:
               ai_hint:
                 - This is the canonical revenue metric. Use it when users ask about "revenue", "sales" or "how much we made".
                 - It is correct at order grain. If the question joins Baskets or Support requests, use Revenue (distinct) instead, or each order is counted once per joined row.
+              drivers:
+                - count_distinct_order_id
+                - average_of_basket_total
               spotlight:
                 visibility: show
                 categories:
                   - verified
                   - sales
                 owner: giorgi@lightdash.com
+                segment_by:
+                  - partner_name
+                  - referrer
+                  - browser
+                  - shipping_country
+                filter_by:
+                  - partner_name
+                  - referrer
+                  - browser
+                  - shipping_country
+                default_segment: partner_name
             sum_distinct_basket_total:
               type: sum_distinct
               label: 'Revenue (distinct)'
@@ -316,6 +330,9 @@ models:
               label: 'Profit'
               format: '[$$]#,##0'
               description: 'Total profit from all orders. The fruits of your labor!'
+              drivers:
+                - sum_of_basket_total
+                - profit_margin
               spotlight:
                 visibility: show
                 categories:

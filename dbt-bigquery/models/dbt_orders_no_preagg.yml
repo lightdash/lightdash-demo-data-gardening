@@ -5,6 +5,7 @@ models:
     meta:
       label: Orders (No Pre-Agg)
       spotlight:
+        visibility: hide
         owner: joao@lightdash.com
       parameters:
         orders_dim_toggle:
@@ -44,7 +45,7 @@ models:
               label: 'Order Volume'
               description: 'Total number of orders placed by customers. Watch your garden grow!'
               spotlight:
-                visibility: show
+                visibility: hide
                 categories:
                   - verified
                   - sales
@@ -236,7 +237,7 @@ models:
               format: '[$$]#,##0'
               description: 'Total sales revenue from all orders.'
               spotlight:
-                visibility: show
+                visibility: hide
                 categories:
                   - verified
                   - sales
@@ -247,7 +248,7 @@ models:
               format: '[$$]#,##0'
               description: 'Average revenue per order. How much customers spend per visit to the garden center.'
               spotlight:
-                visibility: show
+                visibility: hide
                 categories:
                   - verified
       - name: profit
@@ -264,7 +265,7 @@ models:
               format: '[$$]#,##0'
               description: 'Total profit from all orders. The fruits of your labor!'
               spotlight:
-                visibility: show
+                visibility: hide
                 categories:
                   - verified
                   - finance

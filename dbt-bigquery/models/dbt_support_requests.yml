@@ -4,6 +4,9 @@ models:
       received'
     meta:
       label: Support requests
+      default_time_dimension:
+        field: request_date
+        interval: WEEK
       pre_aggregates:
         - name: support_requests_daily
           dimensions:
@@ -27,7 +30,7 @@ models:
           spotlight:
             visibility: show
             categories:
-              - operations
+              - support
     columns:
       - name: request_id
         description: 'Unique ID of the request.'
@@ -38,10 +41,7 @@ models:
               label: Support Tickets
               description: 'Total number of support requests submitted by customers.'
               spotlight:
-                visibility: show
-                categories:
-                  - verified
-                  - operations
+                visibility: hide
             count_of_request_id:
               type: count
               label: Support Tickets
@@ -54,7 +54,7 @@ models:
                 visibility: show
                 categories:
                   - verified
-                  - operations
+                  - support
           dimension:
             type: string
       - name: order_id
@@ -100,7 +100,9 @@ models:
               label: Customer Satisfaction Score
               description: 'Average customer satisfaction rating from post-support surveys. Keep your customer happiness blooming!'
               spotlight:
-                visibility: hide
+                visibility: show
+                categories:
+                  - support
           dimension:
             type: number
       - name: order_date
@@ -150,7 +152,7 @@ models:
                 visibility: hide
                 categories:
                   - verified
-                  - operations
+                  - support
           dimension:
             type: string
       - name: email

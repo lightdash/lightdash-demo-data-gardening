@@ -43,7 +43,7 @@ jobs:
         env:
           LIGHTDASH_URL: ${{ secrets.LIGHTDASH_URL }}
         with:
-          cmd: curl -s "${LIGHTDASH_URL}/api/v1/health" | jq -r '.results.version'
+          cmd: curl -s "${LIGHTDASH_URL}/api/v1/health" | jq -er '.results.version' || echo latest
 
       - name: Copy profiles.yml
         env:

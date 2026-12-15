@@ -4,6 +4,9 @@ models:
       received'
     meta:
       label: Support requests
+      default_time_dimension:
+        field: request_date
+        interval: WEEK
       pre_aggregates:
         - name: support_requests_daily
           dimensions:
@@ -27,7 +30,7 @@ models:
           spotlight:
             visibility: show
             categories:
-              - operations
+              - support
     columns:
       - name: request_id
         description: 'Unique ID of the request.'
@@ -38,10 +41,7 @@ models:
               label: Support Tickets
               description: 'Total number of support requests submitted by customers.'
               spotlight:
-                visibility: show
-                categories:
-                  - verified
-                  - operations
+                visibility: hide
             count_of_request_id:
               type: count
               label: Support Tickets
@@ -50,11 +50,12 @@ models:
                 request_id, so this is equivalent to count_distinct_request_id
                 — but it's re-aggregatable, so it can live in pre-aggregates
                 and be used in time-window roll-ups without query-time work.
+              tags: ["certified"]
               spotlight:
                 visibility: show
                 categories:
                   - verified
-                  - operations
+                  - support
           dimension:
             type: string
       - name: order_id
@@ -98,9 +99,12 @@ models:
             average_of_feedback_rating:
               type: average
               label: Customer Satisfaction Score
+              format: '0.0'
               description: 'Average customer satisfaction rating from post-support surveys. Keep your customer happiness blooming!'
               spotlight:
-                visibility: hide
+                visibility: show
+                categories:
+                  - support
           dimension:
             type: number
       - name: order_date
@@ -150,7 +154,7 @@ models:
                 visibility: hide
                 categories:
                   - verified
-                  - operations
+                  - support
           dimension:
             type: string
       - name: email

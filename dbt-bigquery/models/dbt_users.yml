@@ -3,6 +3,9 @@ models:
     description: 'This table contains information on all of our users and customers'
     meta:
       label: Users
+      default_time_dimension:
+        field: created_date
+        interval: MONTH
       pre_aggregates:
         - name: users_daily_by_browser
           dimensions:
@@ -74,8 +77,9 @@ models:
           metrics:
             count_distinct_of_user_id:
               type: count_distinct
-              label: Total Customers
-              description: 'Total number of registered customer accounts. Your community of plant lovers!'
+              label: Customer Sign-ups
+              description: 'Number of customer accounts registered. Over time, this shows new sign-ups in each period, not a running total. Your community of plant lovers!'
+              tags: ["certified"]
               spotlight:
                 visibility: show
                 categories:
@@ -90,9 +94,6 @@ models:
                 re-aggregatable, so it can live in pre-aggregates and be
                 used in time-window roll-ups without query-time work.
               spotlight:
-                visibility: show
-                categories:
-                  - verified
-                  - marketing
+                visibility: hide
           dimension:
             type: string

@@ -61,6 +61,7 @@ models:
               type: count_distinct
               label: 'Order Volume'
               description: 'Total number of orders placed by customers. Watch your garden grow!'
+              tags: ["certified"]
               spotlight:
                 visibility: show
                 categories:
@@ -279,6 +280,7 @@ models:
               drivers:
                 - count_distinct_order_id
                 - average_of_basket_total
+              tags: ["certified"]
               spotlight:
                 visibility: show
                 categories:
@@ -313,6 +315,7 @@ models:
               label: 'Average Order Value'
               format: '[$$]#,##0'
               description: 'Average revenue per order. How much customers spend per visit to the garden center.'
+              tags: ["certified"]
               spotlight:
                 visibility: show
                 categories:
@@ -333,6 +336,7 @@ models:
               drivers:
                 - sum_of_basket_total
                 - profit_margin
+              tags: ["certified"]
               spotlight:
                 visibility: show
                 categories:
@@ -357,6 +361,7 @@ models:
               label: 'Profit Margin (%)'
               format: '0.00"%"'
               description: 'Profit as a percentage of total revenue.'
+              tags: ["certified"]
               spotlight:
                 visibility: show
                 categories:

@@ -79,6 +79,7 @@ models:
               type: count_distinct
               label: Customer Sign-ups
               description: 'Number of customer accounts registered. Over time, this shows new sign-ups in each period, not a running total. Your community of plant lovers!'
+              tags: ["certified"]
               spotlight:
                 visibility: show
                 categories:

@@ -50,6 +50,7 @@ models:
                 request_id, so this is equivalent to count_distinct_request_id
                 — but it's re-aggregatable, so it can live in pre-aggregates
                 and be used in time-window roll-ups without query-time work.
+              tags: ["certified"]
               spotlight:
                 visibility: show
                 categories:

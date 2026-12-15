@@ -98,6 +98,7 @@ models:
             average_of_feedback_rating:
               type: average
               label: Customer Satisfaction Score
+              format: '0.0'
               description: 'Average customer satisfaction rating from post-support surveys. Keep your customer happiness blooming!'
               spotlight:
                 visibility: show

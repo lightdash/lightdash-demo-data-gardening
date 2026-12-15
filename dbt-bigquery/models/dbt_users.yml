@@ -77,8 +77,8 @@ models:
           metrics:
             count_distinct_of_user_id:
               type: count_distinct
-              label: Total Customers
-              description: 'Total number of registered customer accounts. Your community of plant lovers!'
+              label: Customer Sign-ups
+              description: 'Number of customer accounts registered. Over time, this shows new sign-ups in each period, not a running total. Your community of plant lovers!'
               spotlight:
                 visibility: show
                 categories:

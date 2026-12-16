@@ -22,5 +22,5 @@ dbt_internal_packages/
 
 .cursor/
 # agent config is local, except the Lightdash skills (update with `lightdash install-skills`)
-.claude/*
-!.claude/skills/
+**/.claude/*
+!/.claude/skills/

@@ -1,0 +1,120 @@
+models:
+  - name: dbt_customer_360
+    description: 'One row per customer, combining profile, lifetime order totals and support activity.'
+    meta:
+      label: Customer 360
+      default_time_dimension:
+        field: created_date
+        interval: MONTH
+      metrics:
+        avg_orders_per_customer:
+          type: number
+          label: Orders per Customer
+          description: 'Average number of orders per customer.'
+          sql: CAST(${sum_of_order_count} AS FLOAT64) / NULLIF(${count_of_user_id}, 0)
+          round: 2
+        avg_revenue_per_customer:
+          type: number
+          label: Revenue per Customer
+          description: 'Average lifetime revenue per customer.'
+          sql: CAST(${sum_of_lifetime_revenue} AS FLOAT64) / NULLIF(${count_of_user_id}, 0)
+          round: 2
+    columns:
+      - name: user_id
+        description: 'Unique user ID. One row per customer.'
+        meta:
+          dimension:
+            type: string
+          metrics:
+            count_of_user_id:
+              type: count_distinct
+              label: Customers
+              description: 'Number of customers.'
+      - name: email
+        description: 'Email address of the customer.'
+        meta:
+          dimension:
+            type: string
+      - name: browser
+        description: 'Web browser the customer used.'
+        meta:
+          dimension:
+            type: string
+      - name: shipping_country
+        description: 'Shipping country on the customer profile.'
+        meta:
+          dimension:
+            type: string
+      - name: created_date
+        description: 'Timestamp of customer creation.'
+        meta:
+          dimension:
+            type: timestamp
+            time_intervals: ['DAY', 'WEEK', 'MONTH', 'QUARTER', 'YEAR']
+      - name: first_order_date
+        description: 'Timestamp of the first order.'
+        meta:
+          dimension:
+            type: timestamp
+            time_intervals: ['DAY', 'MONTH', 'YEAR']
+      - name: last_order_date
+        description: 'Timestamp of the most recent order.'
+        meta:
+          dimension:
+            type: timestamp
+            time_intervals: ['DAY', 'MONTH', 'YEAR']
+      - name: customer_segment
+        label: Customer segment
+        description: 'No orders, One-time (1 order) or Repeat (2+ orders).'
+        meta:
+          dimension:
+            type: string
+      - name: order_count
+        description: 'Lifetime number of orders.'
+        meta:
+          dimension:
+            type: number
+          metrics:
+            sum_of_order_count:
+              type: sum
+              label: Total Orders
+      - name: lifetime_revenue
+        description: 'Lifetime revenue from this customer.'
+        meta:
+          dimension:
+            type: number
+          metrics:
+            sum_of_lifetime_revenue:
+              type: sum
+              label: Lifetime Revenue
+              description: 'Total basket value across customers orders.'
+              round: 2
+      - name: lifetime_profit
+        description: 'Lifetime profit from this customer.'
+        meta:
+          dimension:
+            type: number
+          metrics:
+            sum_of_lifetime_profit:
+              type: sum
+              label: Lifetime Profit
+              round: 2
+      - name: support_ticket_count
+        description: 'Lifetime number of support tickets.'
+        meta:
+          dimension:
+            type: number
+          metrics:
+            sum_of_support_ticket_count:
+              type: sum
+              label: Support Tickets
+      - name: avg_feedback_rating
+        description: 'Average support feedback rating given by the customer.'
+        meta:
+          dimension:
+            type: number
+          metrics:
+            average_feedback_rating:
+              type: average
+              label: Average Feedback Rating
+              round: 2
